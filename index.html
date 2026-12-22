@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walid Brand | هودي حسب الطلب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav><b class="brand"></b><a href="#studio">صمّم</a><a href="#order">اطلب</a><a href="#faq">الأسئلة</a><a href="#terms">الشروط</a></nav>
+<header>
+  <h1>هوديك، رسمتك</h1>
+  <p>ارسم على القطعة من هاتفك، ونطبعها ونوصلها إلى 58 ولاية. <strong class="price"></strong> + التوصيل.</p>
+</header>
+<main>
+<section id="studio">
+  <div class="row" id="sides">
+    <button data-side="front" class="on">خارجي أمام</button><button data-side="back">خارجي خلف</button><button data-side="inside">داخلي (البطانة والقبّة)</button>
+  </div>
+  <div id="stage"><div id="hoodie"></div><img id="mock" alt="" hidden><canvas id="pad" width="600" height="690"></canvas></div>
+  <div class="row" id="colors"></div>
+  <div class="row" id="sizes"></div>
+  <div class="row" id="tools">
+    <button data-tool="scroll" class="on">✋ تمرير</button><button data-tool="pen">✏️ قلم</button><button data-tool="brush">🖌️ فرشاة</button><button data-tool="marker">🖍️ تحديد</button><button data-tool="eraser">🧽 ممحاة</button><button data-tool="text">🔤 نص</button><button data-tool="image">🖼️ صورة</button>
+  </div>
+  <div class="row" id="swatches"><input type="color" id="ink" value="#ffc400" aria-label="لون مخصص"></div>
+  <label>السُّمك / الحجم <input type="range" id="width" min="2" max="60" value="8"></label>
+  <input id="text" placeholder="اكتب النص، اختر «نص»، ثم المس الهودي">
+  <label class="file">رفع صورة للطباعة (ثم المس مكانها)<input type="file" id="art" accept="image/*"></label>
+  <label class="file">استبدال رسم الهودي بصورة mockup<input type="file" id="mockFile" accept="image/*"></label>
+  <div class="row"><button id="undo">تراجع</button><button id="redo">إعادة</button><button id="clear">مسح الكل</button><button id="noMock">إزالة الـmockup</button></div>
+  <button class="cta" id="download">تحميل صورة ملخص التصميم</button>
+</section>
+
+<section id="features"><h2>الجودة</h2>
+  <ul><li>قماش قطني مبطّن ودافئ.</li><li>حواف مطاطية متينة وخياطة مزدوجة.</li><li>طباعة حسب تصميمك للأمام والخلف والداخل.</li></ul>
+</section>
+
+<section id="order"><h2>الدفع وتأكيد الطلب</h2>
+  <p class="warn">الدفع كامل 100% مسبقاً. لا يوجد دفع عند الاستلام.</p>
+  <div class="copy"><span>RIP</span><code id="rip"></code><button data-copy="rip">نسخ</button></div>
+  <p class="hint">قبل التحويل، تأكّد أن هذا الرقم واسم صاحبه يطابقان حساب CCP / بريدي موب.</p>
+  <div class="copy"><span>واتساب</span><code id="phoneShow"></code><button data-copy="phoneShow">نسخ</button></div>
+  <input id="name" placeholder="الاسم واللقب" autocomplete="name">
+  <input id="phone" placeholder="رقم الهاتف (05 / 06 / 07)" inputmode="tel" dir="rtl">
+  <select id="wilaya" aria-label="الولاية"></select>
+  <input id="address" placeholder="البلدية والعنوان">
+  <input id="ccp" placeholder="رقم / مرجع حساب CCP المرسِل">
+  <div id="total" aria-live="polite"></div>
+  <label class="file">وصل الدفع (صورة أو PDF)<input type="file" id="receipt" accept="image/*,application/pdf"></label>
+  <div id="preview"></div>
+  <p id="error" role="alert"></p>
+  <button class="cta" id="send">تأكيد الطلب وإرسال عبر واتساب</button>
+  <p class="hint">التجهيز 2 إلى 3 أيام عمل بعد تأكيد الدفع، ثم مدة التوصيل. أرفق الوصل وصورة التصميم داخل المحادثة.</p>
+  <details><summary>أسعار التوصيل لكل الولايات</summary><table id="rates"></table></details>
+</section>
+
+<section id="faq"><h2>الأسئلة الشائعة</h2>
+  <details><summary>متى يصلني الطلب؟</summary><p>2 إلى 3 أيام عمل للتجهيز، تضاف إليها مدة التوصيل حسب ولايتك.</p></details>
+  <details><summary>هل يوجد دفع عند الاستلام؟</summary><p>لا، الدفع كامل ومسبق لأن كل قطعة تُصنع خصيصاً لك.</p></details>
+  <details><summary>هل يُرسل الوصل تلقائياً؟</summary><p>لا، أرفقه بنفسك في محادثة واتساب.</p></details>
+</section>
+
+<section id="terms"><h2>الشروط والسياسات</h2>
+  <ul>
+    <li>يبدأ التجهيز بعد التحقق من وصول المبلغ كاملاً.</li>
+    <li>القطع المخصصة لا تُسترجع إلا عند وجود عيب أو خطأ منا؛ أبلغنا خلال 48 ساعة من الاستلام لإصلاحه أو تعويضه.</li>
+    <li>قد تختلف الألوان قليلاً بين الشاشة والطباعة.</li>
+    <li>أنت مسؤول عن حقّك في استعمال الصور المرفوعة.</li>
+    <li>نستعمل بياناتك لتنفيذ الطلب وتوصيله فقط.</li>
+  </ul>
+</section>
+</main>
+<footer><b class="brand"></b></footer>
+<script src="app.js"></script>
+</body>
+</html>
